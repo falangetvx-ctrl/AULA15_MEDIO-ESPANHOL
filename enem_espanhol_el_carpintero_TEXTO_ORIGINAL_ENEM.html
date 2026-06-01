@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENEM Espanhol — El Carpintero | Atividade Interativa Falange</title>
+
+  <style>
+    /* =========================================================
+       ATIVIDADE INTERATIVA FALANGE
+       ENEM ESPANHOL — TEXTO "EL CARPINTERO" (VERSÃO DIDÁTICA)
+       ========================================================= */
+
+    :root{
+      --paper:#f3f4df;
+      --blue:#3aa0e6;
+      --violet:#9b59b6;
+      --red:#d94b3a;
+      --green:#2ecc71;
+      --yellow:#f4c542;
+      --ink:#111;
+      --soft:#fffdf0;
+      --shadow:0 10px 30px rgba(0,0,0,.18);
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(135deg,#e7f3ff,#fff6d6);
+      color:var(--ink);
+    }
+
+    .wrap{
+      width:min(1200px, 96vw);
+      margin:24px auto;
+      background:var(--paper);
+      border:4px solid var(--ink);
+      border-radius:20px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    header{
+      padding:18px 24px;
+      background:#111;
+      color:white;
+      text-align:center;
+      border-bottom:5px solid var(--yellow);
+    }
+
+    header h1{
+      margin:0;
+      font-size:clamp(22px, 4vw, 40px);
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    header p{
+      margin:8px 0 0;
+      font-size:clamp(14px, 2vw, 18px);
+      color:#f4f4f4;
+    }
+
+    .main{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:18px;
+      padding:20px;
+    }
+
+    .card{
+      background:var(--soft);
+      border:3px solid #222;
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 5px 0 rgba(0,0,0,.15);
+    }
+
+    .card h2{
+      margin:0 0 12px;
+      font-size:24px;
+      color:#222;
+    }
+
+    .notice{
+      padding:12px;
+      border:2px dashed var(--violet);
+      border-radius:12px;
+      background:#fff;
+      font-weight:700;
+      margin-bottom:14px;
+    }
+
+    .texto{
+      font-size:19px;
+      line-height:1.65;
+      text-align:justify;
+    }
+
+    .texto span.mark{
+      background:#fff2a8;
+      border-bottom:3px solid var(--yellow);
+      padding:0 4px;
+      border-radius:5px;
+      font-weight:700;
+    }
+
+    .hotspots{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .hotspot{
+      border:3px solid #111;
+      border-radius:16px;
+      padding:14px;
+      background:white;
+      cursor:pointer;
+      transition:.2s;
+      min-height:110px;
+    }
+
+    .hotspot:hover{
+      transform:translateY(-3px);
+      box-shadow:0 8px 0 rgba(0,0,0,.2);
+      background:#fff7cc;
+    }
+
+    .hotspot strong{
+      display:block;
+      font-size:18px;
+      margin-bottom:6px;
+      color:#111;
+    }
+
+    .hotspot small{
+      font-size:14px;
+      color:#333;
+    }
+
+    .question{
+      font-size:19px;
+      line-height:1.45;
+      background:#fff;
+      border:3px solid var(--blue);
+      border-radius:14px;
+      padding:14px;
+      margin-bottom:14px;
+    }
+
+    .options{
+      display:grid;
+      gap:10px;
+    }
+
+    .option{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:13px;
+      background:white;
+      border:3px solid #222;
+      border-radius:14px;
+      cursor:pointer;
+      transition:.15s;
+      font-size:16px;
+      line-height:1.35;
+    }
+
+    .option:hover{
+      background:#edf8ff;
+      transform:scale(1.01);
+    }
+
+    .letter{
+      min-width:34px;
+      height:34px;
+      border-radius:50%;
+      background:#111;
+      color:white;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+    }
+
+    .controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:16px;
+    }
+
+    button{
+      border:3px solid #111;
+      border-radius:12px;
+      padding:12px 16px;
+      font-weight:900;
+      cursor:pointer;
+      background:var(--yellow);
+      box-shadow:0 4px 0 #111;
+      font-size:15px;
+    }
+
+    button:active{
+      transform:translateY(3px);
+      box-shadow:0 1px 0 #111;
+    }
+
+    .progress{
+      margin-top:14px;
+      padding:12px;
+      border-radius:12px;
+      background:#eafbea;
+      border:2px solid var(--green);
+      font-weight:800;
+    }
+
+    .modal-bg{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.72);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:50;
+      padding:20px;
+    }
+
+    .modal{
+      width:min(680px, 94vw);
+      background:#fffdf0;
+      border:5px solid #111;
+      border-radius:20px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      animation:pop .18s ease-out;
+    }
+
+    @keyframes pop{
+      from{ transform:scale(.92); opacity:.4; }
+      to{ transform:scale(1); opacity:1; }
+    }
+
+    .modal h3{
+      margin:0 0 10px;
+      font-size:26px;
+      color:#111;
+    }
+
+    .modal p{
+      font-size:18px;
+      line-height:1.55;
+      margin:8px 0;
+    }
+
+    .modal .tip{
+      background:#eef8ff;
+      border-left:8px solid var(--blue);
+      padding:12px;
+      border-radius:8px;
+      font-weight:700;
+    }
+
+    .final{
+      display:none;
+      margin-top:14px;
+      padding:14px;
+      border:3px solid var(--green);
+      background:#eaffea;
+      border-radius:14px;
+      font-weight:900;
+      font-size:18px;
+    }
+
+    footer{
+      padding:12px 20px;
+      background:#111;
+      color:white;
+      text-align:center;
+      font-size:14px;
+    }
+
+    @media(max-width:900px){
+      .main{ grid-template-columns:1fr; padding:12px; }
+      .hotspots{ grid-template-columns:1fr; }
+      .texto{ font-size:17px; }
+      .wrap{ margin:8px auto; width:98vw; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <h1>ENEM Espanhol — O Carpinteiro</h1>
+      <p>Atividade interativa com pistas, hotspots e interpretação textual</p>
+    </header>
+
+    <main class="main">
+      <section class="card">
+        <h2>1. Lee el texto con atención</h2>
+
+        <div class="notice">
+          Antes de marcar a alternativa, clique nos cartões de ajuda. Eles não dão a resposta pronta, mas ajudam você a interpretar melhor.
+        </div>
+
+        
+        <article class="texto">
+          <p>
+            Orlando Goicoechea reconoce las maderas por el olor, de qué árboles vienen,
+            qué edad tienen, y oliéndolas sabe si fueron cortadas a tiempo o a destiempo
+            y les adivina los posibles contratiempos.
+          </p>
+
+          <p>
+            Al cabo de tantos años de trabajo, Orlando se ha dado el lujo de comprarse
+            un video, y ve una película tras otra.
+          </p>
+
+          <p>
+            No sabía que eras loco por cine — le dice el vecino.
+          </p>
+
+          <p>
+            Y Orlando le explica que no, que a él
+            <span class="mark">ni le va ni le viene</span>,
+            pero gracias al video puede detener las películas para estudiar los muebles.
+          </p>
+        </article>
+
+
+        <div class="hotspots">
+          <div class="hotspot" onclick="openModal('expressao')">
+            <strong>🔎 Pista 1 — Expressão idiomática</strong>
+            <small>Entenda o sentido de “ni le va ni le viene”.</small>
+          </div>
+
+          <div class="hotspot" onclick="openModal('oficio')">
+            <strong>🪵 Pista 2 — Ofício do carpinteiro</strong>
+            <small>Observe o que realmente chama a atenção de Orlando.</small>
+          </div>
+
+          <div class="hotspot" onclick="openModal('inferir')">
+            <strong>🧠 Pista 3 — Inferência</strong>
+            <small>A resposta não está copiada literalmente no texto.</small>
+          </div>
+
+          <div class="hotspot" onclick="openModal('enem')">
+            <strong>🎯 Pista 4 — Estratégia ENEM</strong>
+            <small>Elimine alternativas que contradizem a ideia principal.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Marque a alternativa correta</h2>
+
+        <div class="question">
+          No texto, a expressão <strong>“ni le va ni le viene”</strong> indica uma opinião sobre o cinema que:
+        </div>
+
+        <div class="options">
+          <div class="option" onclick="checkAnswer('A')">
+            <span class="letter">A</span>
+            <span>desconstrói a ideia central do texto sobre a importância das atividades de lazer.</span>
+          </div>
+
+          <div class="option" onclick="checkAnswer('B')">
+            <span class="letter">B</span>
+            <span>contradiz a percepção do narrador sobre a profissão exercida por Orlando.</span>
+          </div>
+
+          <div class="option" onclick="checkAnswer('C')">
+            <span class="letter">C</span>
+            <span>revela descaso do narrador em relação ao trabalho realizado por Orlando.</span>
+          </div>
+
+          <div class="option" onclick="checkAnswer('D')">
+            <span class="letter">D</span>
+            <span>reforça a impressão de que Orlando gostava dos filmes pelo enredo cinematográfico.</span>
+          </div>
+
+          <div class="option" onclick="checkAnswer('E')">
+            <span class="letter">E</span>
+            <span>evidencia a forte ligação de Orlando com seu ofício de carpinteiro.</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button onclick="resetActivity()">🔄 Reiniciar atividade</button>
+          <button onclick="openModal('semResposta')">💡 Quero uma pista final</button>
+        </div>
+
+        <div class="progress" id="progress">
+          Status: leia o texto, consulte as pistas e escolha uma alternativa.
+        </div>
+
+        <div class="final" id="finalBox">
+          ✅ Parabéns! Você interpretou corretamente a ideia central do texto.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Material didático interativo — Padrão Falange | Interpretação textual em Língua Espanhola
+    </footer>
+  </div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h3 id="modalTitle">Título</h3>
+      <p id="modalText">Texto</p>
+      <div class="tip" id="modalTip">Dica</div>
+      <div class="controls">
+        <button onclick="closeModal()">Fechar pista</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modalBg = document.getElementById("modalBg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const modalTip = document.getElementById("modalTip");
+    const progress = document.getElementById("progress");
+    const finalBox = document.getElementById("finalBox");
+
+    const pistas = {
+      expressao:{
+        title:"🔎 Expressão: “ni le va ni le viene”",
+        text:"Essa expressão indica que algo não faz muita diferença para a pessoa. Ou seja, não é algo que desperta grande interesse por si só.",
+        tip:"Pergunte-se: Orlando se interessa pelo cinema em si ou por alguma coisa específica que aparece nos filmes?"
+      },
+      oficio:{
+        title:"🪵 O ofício de Orlando",
+        text:"O texto mostra Orlando como alguém profundamente atento à madeira: cheiro, textura, idade, corte e trabalho artesanal.",
+        tip:"Procure a alternativa que valoriza essa ligação entre personagem e profissão."
+      },
+      inferir:{
+        title:"🧠 Inferência textual",
+        text:"Inferir é concluir algo a partir das pistas do texto. A questão não pede apenas tradução; ela pede compreensão da intenção.",
+        tip:"Não escolha a alternativa só porque parece bonita. Veja se ela combina com todas as informações do texto."
+      },
+      enem:{
+        title:"🎯 Estratégia ENEM",
+        text:"Nas questões de interpretação, geralmente há alternativas que exageram, contradizem ou desviam do foco principal.",
+        tip:"Elimine alternativas que falam de lazer, descaso ou gosto por cinema se o centro do texto é o trabalho com madeira."
+      },
+      semResposta:{
+        title:"💡 Pista final",
+        text:"O cinema aparece no texto como meio, não como finalidade. Orlando olha os filmes porque neles encontra elementos ligados ao seu trabalho.",
+        tip:"A melhor alternativa deve apontar para a relação intensa entre Orlando e sua profissão."
+      },
+      erro:{
+        title:"❌ Resposta incorreta",
+        text:"Essa alternativa não corresponde à ideia central do texto. A atividade será reiniciada para você reler com atenção.",
+        tip:"Leia novamente as pistas e observe o que realmente interessa a Orlando nos filmes."
+      }
+    };
+
+    function openModal(tipo){
+      const p = pistas[tipo];
+      modalTitle.textContent = p.title;
+      modalText.textContent = p.text;
+      modalTip.textContent = p.tip;
+      modalBg.style.display = "flex";
+    }
+
+    function closeModal(){
+      modalBg.style.display = "none";
+    }
+
+    function checkAnswer(letter){
+      if(letter === "E"){
+        progress.textContent = "Status: resposta correta. Atividade concluída.";
+        finalBox.style.display = "block";
+        openSuccessModal();
+      }else{
+        openModal("erro");
+        setTimeout(() => {
+          resetActivity();
+        }, 2600);
+      }
+    }
+
+    function openSuccessModal(){
+      modalTitle.textContent = "✅ Muito bem!";
+      modalText.textContent = "Você percebeu que a questão não trata apenas de cinema, mas da dedicação de Orlando ao seu ofício.";
+      modalTip.textContent = "A interpretação correta nasce da relação entre a expressão idiomática e o comportamento do personagem.";
+      modalBg.style.display = "flex";
+    }
+
+    function resetActivity(){
+      finalBox.style.display = "none";
+      progress.textContent = "Status: atividade reiniciada. Leia o texto e consulte as pistas novamente.";
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    modalBg.addEventListener("click", function(e){
+      if(e.target === modalBg){
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

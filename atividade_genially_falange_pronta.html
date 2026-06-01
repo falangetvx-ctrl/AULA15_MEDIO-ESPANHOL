@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Atividade Genially Falange</title>
+
+  <style>
+    /* =========================================================
+       RESET GERAL
+       ========================================================= */
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html, body{
+      width:100%;
+      min-height:100%;
+    }
+
+    body{
+      background:#f3f4df;
+      font-family:Arial, Helvetica, sans-serif;
+      color:#111;
+      padding:16px;
+    }
+
+    /* =========================================================
+       CONTAINER PRINCIPAL
+       ========================================================= */
+
+    .falange-wrap{
+      width:100%;
+      max-width:1400px;
+      margin:0 auto;
+    }
+
+    .falange-title{
+      text-align:center;
+      font-size:clamp(24px, 4vw, 42px);
+      font-weight:900;
+      margin-bottom:16px;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+    }
+
+    .falange-subtitle{
+      text-align:center;
+      font-size:clamp(16px, 2vw, 22px);
+      margin-bottom:20px;
+      font-weight:700;
+    }
+
+    /* =========================================================
+       ÁREA DO JOGO GENIALLY
+       ========================================================= */
+
+    .game-shell{
+      width:100%;
+      background:#fff;
+      border:4px solid #111;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 8px 18px rgba(0,0,0,.18);
+    }
+
+    .game-frame{
+      width:100%;
+      height:72vh;
+      min-height:620px;
+      border:none;
+      display:block;
+      background:#fff;
+    }
+
+    /* =========================================================
+       ÁREA DOS PLACEHOLDERS
+       ========================================================= */
+
+    .answer-card{
+      margin-top:22px;
+      background:#fff;
+      border:4px solid #111;
+      border-radius:18px;
+      padding:22px;
+      box-shadow:0 8px 18px rgba(0,0,0,.12);
+    }
+
+    .answer-card h2{
+      text-align:center;
+      font-size:clamp(22px, 3vw, 34px);
+      margin-bottom:10px;
+      text-transform:uppercase;
+    }
+
+    .instruction{
+      text-align:center;
+      font-size:clamp(15px, 2vw, 20px);
+      margin-bottom:20px;
+      font-weight:700;
+    }
+
+    .fields-grid{
+      display:grid;
+      grid-template-columns:repeat(5, 1fr);
+      gap:14px;
+      width:100%;
+    }
+
+    .field-box{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .field-box label{
+      font-size:18px;
+      font-weight:900;
+      text-align:center;
+    }
+
+    .answer-input{
+      width:100%;
+      min-height:58px;
+      border:3px solid #111;
+      border-radius:14px;
+      padding:10px;
+      text-align:center;
+      font-size:clamp(16px, 2vw, 22px);
+      font-weight:900;
+      text-transform:uppercase;
+      outline:none;
+      background:#fdfdfd;
+    }
+
+    .answer-input:focus{
+      border-color:#3aa0e6;
+      box-shadow:0 0 0 4px rgba(58,160,230,.18);
+    }
+
+    .button-row{
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:22px;
+    }
+
+    .btn{
+      border:none;
+      border-radius:14px;
+      padding:15px 30px;
+      font-size:20px;
+      font-weight:900;
+      cursor:pointer;
+      transition:.2s;
+      text-transform:uppercase;
+    }
+
+    .btn:hover{
+      transform:scale(1.03);
+    }
+
+    .btn-check{
+      background:#2ecc71;
+      color:#fff;
+    }
+
+    .btn-reset{
+      background:#d94b3a;
+      color:#fff;
+    }
+
+    #feedback{
+      text-align:center;
+      margin-top:18px;
+      min-height:36px;
+      font-size:clamp(18px, 2vw, 24px);
+      font-weight:900;
+    }
+
+    .success{
+      color:#2ecc71;
+    }
+
+    .error{
+      color:#d94b3a;
+    }
+
+    /* =========================================================
+       RESPONSIVIDADE
+       ========================================================= */
+
+    @media(max-width:1000px){
+      .fields-grid{
+        grid-template-columns:repeat(2, 1fr);
+      }
+
+      .game-frame{
+        height:65vh;
+        min-height:540px;
+      }
+    }
+
+    @media(max-width:600px){
+      body{
+        padding:10px;
+      }
+
+      .fields-grid{
+        grid-template-columns:1fr;
+      }
+
+      .game-frame{
+        height:58vh;
+        min-height:430px;
+      }
+
+      .answer-card{
+        padding:16px;
+      }
+
+      .btn{
+        width:100%;
+        font-size:18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="falange-wrap">
+
+    <h1 class="falange-title">Atividade Interativa Falange</h1>
+
+    <p class="falange-subtitle">
+      Jogue a atividade no Genially e complete corretamente as respostas abaixo.
+    </p>
+
+    <!-- =======================================================
+         INÍCIO DO JOGO GENIALLY INCORPORADO
+         ======================================================= -->
+
+    <section class="game-shell">
+      <iframe
+        id="geniallyFrame"
+        class="game-frame"
+        src="https://view.genially.com/602e319cd8d8bb0d30bb40a0"
+        allowfullscreen>
+      </iframe>
+    </section>
+
+    <!-- =======================================================
+         FIM DO JOGO GENIALLY INCORPORADO
+         ======================================================= -->
+
+
+    <!-- =======================================================
+         INÍCIO DOS PLACEHOLDERS DE RESPOSTA
+         ======================================================= -->
+
+    <section class="answer-card">
+
+      <h2>Complete as respostas</h2>
+
+      <p class="instruction">
+        Atenção: se errar qualquer resposta, o jogo será reiniciado.
+      </p>
+
+      <div class="fields-grid">
+
+        <div class="field-box">
+          <label for="r1">R1</label>
+          <input id="r1" class="answer-input" type="text" placeholder="R1">
+        </div>
+
+        <div class="field-box">
+          <label for="r2">R2</label>
+          <input id="r2" class="answer-input" type="text" placeholder="R2">
+        </div>
+
+        <div class="field-box">
+          <label for="r3">R3</label>
+          <input id="r3" class="answer-input" type="text" placeholder="R3">
+        </div>
+
+        <div class="field-box">
+          <label for="r4">R4</label>
+          <input id="r4" class="answer-input" type="text" placeholder="R4">
+        </div>
+
+        <div class="field-box">
+          <label for="r5">R5</label>
+          <input id="r5" class="answer-input" type="text" placeholder="R5">
+        </div>
+
+      </div>
+
+      <div class="button-row">
+        <button class="btn btn-check" onclick="verificarRespostas()">Conferir</button>
+        <button class="btn btn-reset" onclick="resetarTudo()">Reiniciar</button>
+      </div>
+
+      <div id="feedback"></div>
+
+    </section>
+
+    <!-- =======================================================
+         FIM DOS PLACEHOLDERS DE RESPOSTA
+         ======================================================= -->
+
+  </main>
+
+
+  <script>
+    /* =========================================================
+       LINK DO GENIALLY
+       ========================================================= */
+
+    const LINK_GENIALLY = "https://view.genially.com/602e319cd8d8bb0d30bb40a0";
+
+
+    /* =========================================================
+       RESPOSTAS CORRETAS
+       OBSERVAÇÃO:
+       A função normalizar remove acento, então:
+       AUTOBÚS e AUTOBUS serão aceitos.
+       ========================================================= */
+
+    const respostasCorretas = {
+      r1: "ME DUCHO",
+      r2: "ME LEVANTO",
+      r3: "ALMUERZO",
+      r4: "HAGO LA COMPRA",
+      r5: "COJO EL AUTOBUS"
+    };
+
+
+    /* =========================================================
+       NORMALIZAÇÃO DA RESPOSTA DO ALUNO
+       ========================================================= */
+
+    function normalizar(texto){
+      return texto
+        .trim()
+        .toUpperCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+
+    /* =========================================================
+       RESET TOTAL:
+       - recarrega o Genially
+       - limpa todos os campos
+       - limpa feedback
+       ========================================================= */
+
+    function resetarTudo(){
+      const frame = document.getElementById("geniallyFrame");
+
+      frame.src = "about:blank";
+
+      setTimeout(() => {
+        frame.src = LINK_GENIALLY;
+      }, 150);
+
+      document.querySelectorAll(".answer-input").forEach(input => {
+        input.value = "";
+      });
+
+      document.getElementById("feedback").innerHTML = "";
+    }
+
+
+    /* =========================================================
+       VERIFICAÇÃO DAS RESPOSTAS
+       ========================================================= */
+
+    function verificarRespostas(){
+
+      for(const id in respostasCorretas){
+
+        const campo = document.getElementById(id);
+        const respostaAluno = normalizar(campo.value);
+        const respostaCerta = normalizar(respostasCorretas[id]);
+
+        if(respostaAluno !== respostaCerta){
+
+          document.getElementById("feedback").innerHTML =
+            "<span class='error'>❌ Resposta errada. O jogo será reiniciado.</span>";
+
+          setTimeout(() => {
+            resetarTudo();
+          }, 1200);
+
+          return;
+        }
+      }
+
+      document.getElementById("feedback").innerHTML =
+        "<span class='success'>✅ Parabéns! Todas as respostas estão corretas.</span>";
+    }
+
+
+    /* =========================================================
+       PERMITIR CONFERIR COM ENTER
+       ========================================================= */
+
+    document.querySelectorAll(".answer-input").forEach(input => {
+      input.addEventListener("keydown", function(event){
+        if(event.key === "Enter"){
+          verificarRespostas();
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

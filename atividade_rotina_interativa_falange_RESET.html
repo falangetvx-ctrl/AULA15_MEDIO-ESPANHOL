@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividad Interactiva - Acciones Habituales</title>
+
+<style>
+/* =========================================================
+   ATIVIDADE INTERATIVA FALANGE — RUTINA DIARIA
+   Página única | Áudio + horários + texto com validação
+   ========================================================= */
+
+:root{
+  --azul:#2f8fd3;
+  --azul-escuro:#0b3d73;
+  --verde:#3f8f3d;
+  --verde-claro:#eaf8e8;
+  --amarelo:#ffd45a;
+  --vermelho:#d94b3a;
+  --papel:#f7fbff;
+  --tinta:#111;
+  --cinza:#eef3f7;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  color:var(--tinta);
+  background:linear-gradient(135deg,#dff3ff,#fff8df);
+  padding:18px;
+}
+
+.page{
+  width:min(1180px,100%);
+  margin:auto;
+  background:white;
+  border:4px solid var(--azul-escuro);
+  border-radius:24px;
+  padding:18px;
+  box-shadow:0 12px 35px rgba(0,0,0,.18);
+}
+
+.header{
+  text-align:center;
+  padding:12px 10px 18px;
+  border-radius:18px;
+  background:linear-gradient(90deg,#07376b,#2f8fd3,#07376b);
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+
+.header h1{
+  margin:0;
+  font-size:clamp(32px,6vw,68px);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.header p{
+  margin:8px 0 0;
+  font-size:clamp(16px,2.5vw,24px);
+  font-weight:700;
+}
+
+.audioBox{
+  margin:16px 0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  background:#fff7d9;
+  border:3px dashed #d8a400;
+  padding:12px;
+  border-radius:18px;
+}
+
+.audioBox strong{font-size:20px;color:#07376b}
+audio{width:min(520px,100%)}
+
+.layout{
+  display:grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap:16px;
+  align-items:start;
+}
+
+.card{
+  border:3px solid var(--azul);
+  border-radius:18px;
+  background:var(--papel);
+  overflow:hidden;
+}
+
+.cardTitle{
+  background:linear-gradient(90deg,var(--azul-escuro),var(--azul));
+  color:white;
+  padding:12px;
+  text-align:center;
+  font-size:28px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.instrucao{
+  padding:10px 14px;
+  background:#eef8ff;
+  border-bottom:2px solid #b6def7;
+  font-size:17px;
+  font-weight:700;
+}
+
+.sectionTitle{
+  background:linear-gradient(90deg,#1f82c5,#63b7ea);
+  color:white;
+  font-size:27px;
+  font-weight:900;
+  text-align:center;
+  padding:8px;
+  margin-top:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+
+.routineGrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  padding:12px;
+}
+
+.activity{
+  background:white;
+  border:2px solid #cfe7f8;
+  border-radius:14px;
+  padding:8px 5px;
+  min-height:138px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+.timeInput{
+  width:76px;
+  max-width:100%;
+  height:34px;
+  text-align:center;
+  font-size:18px;
+  font-weight:900;
+  border:2px solid var(--azul);
+  border-radius:8px;
+  margin-bottom:6px;
+  background:#fff;
+}
+
+.icon{
+  font-size:38px;
+  line-height:1;
+  margin:3px 0;
+  filter:grayscale(1);
+}
+
+.label{
+  font-size:15px;
+  font-weight:800;
+  line-height:1.1;
+}
+
+.textCard{
+  border-color:var(--verde);
+}
+
+.textCard .cardTitle{
+  background:linear-gradient(90deg,#245f25,#57a843);
+}
+
+.story{
+  padding:16px;
+  font-size:19px;
+  line-height:2.05;
+  background:#fff;
+}
+
+.wordInput{
+  min-width:100px;
+  width:150px;
+  height:32px;
+  border:2px solid #70b66b;
+  border-radius:8px;
+  background:#f7fff6;
+  text-align:center;
+  font-size:17px;
+  font-weight:800;
+  margin:0 3px;
+}
+
+.wordInput.small{width:78px;min-width:70px}
+.wordInput.long{width:210px;min-width:170px}
+
+.controls{
+  margin-top:16px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+}
+
+button{
+  border:none;
+  border-radius:14px;
+  padding:13px 20px;
+  font-size:18px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 5px 0 rgba(0,0,0,.2);
+}
+
+.btnCheck{background:var(--verde);color:white}
+.btnReset{background:var(--vermelho);color:white}
+.btnAudio{background:var(--amarelo);color:#222}
+
+.feedback{
+  margin-top:14px;
+  padding:12px;
+  border-radius:14px;
+  text-align:center;
+  font-size:20px;
+  font-weight:900;
+  display:none;
+}
+
+.ok{background:#dff8dc;border:3px solid #3f8f3d;color:#245f25}
+.bad{background:#ffe1df;border:3px solid #d94b3a;color:#8d1d12}
+
+.correct{border-color:#2ecc71!important;background:#edffec!important}
+.incorrect{border-color:#e74c3c!important;background:#fff0f0!important}
+
+@media(max-width:980px){
+  body{padding:8px}
+  .page{padding:10px;border-width:3px}
+  .layout{grid-template-columns:1fr}
+  .routineGrid{grid-template-columns:repeat(2,1fr)}
+  .story{font-size:17px;line-height:2.15}
+}
+
+@media(max-width:520px){
+  .routineGrid{grid-template-columns:1fr}
+  .activity{min-height:120px}
+  .wordInput,.wordInput.long{width:100%;min-width:120px;margin:4px 0}
+  .wordInput.small{width:95px}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <header class="header">
+    <h1>Acciones habituales</h1>
+    <p>Escucha el audio, completa las horas y el texto</p>
+  </header>
+
+  <div class="audioBox">
+    <strong>🎧 Escucha el audio:</strong>
+    <audio id="audio" controls preload="metadata">
+      <source src="acoeshabituales.mp3" type="audio/mpeg">
+      Tu navegador no soporta audio.
+    </audio>
+    <button class="btnAudio" onclick="replayAudio()">↻ Repetir audio</button>
+  </div>
+
+  <main class="layout">
+
+    <!-- =====================================================
+         ATIVIDADE 1 — IMAGEM INTERATIVA COM HORÁRIOS
+         ===================================================== -->
+    <section class="card">
+      <div class="cardTitle">1. Completa las horas</div>
+      <div class="instrucao">Escribe la hora correcta en cada recuadro. Ejemplo: <b>7:15</b></div>
+
+      <div class="sectionTitle">🌅 Por la mañana</div>
+      <div class="routineGrid">
+        <div class="activity"><input class="timeInput" data-answer="7:15"><div class="icon">⏰</div><div class="label">despertarse</div></div>
+        <div class="activity"><input class="timeInput" data-answer="7:20"><div class="icon">🧘</div><div class="label">hacer yoga</div></div>
+        <div class="activity"><input class="timeInput" data-answer="7:30"><div class="icon">🚿</div><div class="label">ducharse</div></div>
+        <div class="activity"><input class="timeInput" data-answer="7:45"><div class="icon">☕</div><div class="label">desayunar</div></div>
+        <div class="activity"><input class="timeInput" data-answer="8:00"><div class="icon">🐕</div><div class="label">pasear al perro</div></div>
+        <div class="activity"><input class="timeInput" data-answer="8:30"><div class="icon">🚌</div><div class="label">coger el autobús</div></div>
+        <div class="activity"><input class="timeInput" data-answer="9:00"><div class="icon">💻</div><div class="label">empezar a trabajar</div></div>
+        <div class="activity"><input class="timeInput" data-answer="13:00"><div class="icon">🍽️</div><div class="label">comer con un compañero</div></div>
+      </div>
+
+      <div class="sectionTitle">🌇 Por la tarde</div>
+      <div class="routineGrid">
+        <div class="activity"><input class="timeInput" data-answer="16:00"><div class="icon">✅</div><div class="label">terminar de trabajar</div></div>
+        <div class="activity"><input class="timeInput" data-answer="16:30"><div class="icon">🏠</div><div class="label">volver a casa</div></div>
+        <div class="activity"><input class="timeInput" data-answer="16:35"><div class="icon">📺</div><div class="label">ver la televisión</div></div>
+        <div class="activity"><input class="timeInput" data-answer="17:15"><div class="icon">🧹</div><div class="label">limpiar la casa</div></div>
+        <div class="activity"><input class="timeInput" data-answer="18:30"><div class="icon">📚</div><div class="label">ir a clases de inglés</div></div>
+        <div class="activity"><input class="timeInput" data-answer="19:30"><div class="icon">👥</div><div class="label">quedar con los amigos</div></div>
+        <div class="activity"><input class="timeInput" data-answer="20:00"><div class="icon">🥤</div><div class="label">tomar algo por ahí</div></div>
+        <div class="activity"><input class="timeInput" data-answer="20:45"><div class="icon">🛒</div><div class="label">hacer la compra</div></div>
+      </div>
+
+      <div class="sectionTitle">🌙 Por la noche</div>
+      <div class="routineGrid">
+        <div class="activity"><input class="timeInput" data-answer="21:15"><div class="icon">🍳</div><div class="label">cocinar / cenar</div></div>
+        <div class="activity"><input class="timeInput" data-answer="22:10"><div class="icon">♻️</div><div class="label">tirar la basura</div></div>
+        <div class="activity"><input class="timeInput" data-answer="22:15"><div class="icon">📖</div><div class="label">leer</div></div>
+        <div class="activity"><input class="timeInput" data-answer="22:15"><div class="icon">💻</div><div class="label">conectarse a internet</div></div>
+        <div class="activity"><input class="timeInput" data-answer="23:30"><div class="icon">🛏️</div><div class="label">ir a la cama</div></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ATIVIDADE 2 — TEXTO INTERATIVO SEM BANCO DE PALAVRAS
+         ===================================================== -->
+    <section class="card textCard">
+      <div class="cardTitle">2. Completa el texto</div>
+      <div class="instrucao">Escucha el audio y completa los espacios sin banco de palabras.</div>
+
+      <div class="story">
+        Por la mañana me <input class="wordInput" data-answer="despierto"> temprano, sobre las 
+        <input class="wordInput small" data-answer="7:15">. Lo primero que hago, nada más levantarme, es 
+        <input class="wordInput long" data-answer="hacer"> un poco de yoga. Después 
+        <input class="wordInput" data-answer="me ducho"> tranquilamente y 
+        <input class="wordInput" data-answer="desayuno">. Antes de ir a trabajar 
+        <input class="wordInput long" data-answer="saco"> al perro a pasear. A las 
+        <input class="wordInput small" data-answer="8:30"> 
+        <input class="wordInput" data-answer="cojo"> el autobús. Llego al trabajo justo a tiempo, a las 
+        <input class="wordInput small" data-answer="9:00">. 
+        <input class="wordInput" data-answer="trabajo"> 4 horas seguidas y a la 
+        <input class="wordInput small" data-answer="1"> hacemos una pausa de 
+        <input class="wordInput small" data-answer="45"> minutos para comer. Normalmente 
+        <input class="wordInput" data-answer="como"> con un compañero del trabajo. A las 
+        <input class="wordInput small" data-answer="16"> 
+        <input class="wordInput" data-answer="termino"> de trabajar y 
+        <input class="wordInput" data-answer="vuelvo"> a casa sobre las 
+        <input class="wordInput small" data-answer="16:30">. Al llegar, 
+        <input class="wordInput" data-answer="veo"> un poco la televisión para descansar. A las 
+        <input class="wordInput small" data-answer="17:15"> 
+        <input class="wordInput" data-answer="limpio"> un poco la casa. Me gusta tener la casa siempre limpia. A las 
+        <input class="wordInput small" data-answer="18:30"> 
+        <input class="wordInput" data-answer="voy"> a clases de inglés y al terminar 
+        <input class="wordInput" data-answer="quedo"> con los amigos. Normalmente 
+        <input class="wordInput" data-answer="vamos a tomar"> algo por ahí: una bebida y unas tapas. A las 
+        <input class="wordInput small" data-answer="20:45"> 
+        <input class="wordInput" data-answer="voy"> directo al supermercado a hacer un poco de compra. Suelo cenar a las 
+        <input class="wordInput small" data-answer="21:15">. Después 
+        <input class="wordInput" data-answer="tiro"> la basura, yo siempre reciclo. Finalmente 
+        <input class="wordInput" data-answer="leo"> o 
+        <input class="wordInput long" data-answer="me conecto"> a internet un ratito y sobre las 
+        <input class="wordInput small" data-answer="23:30"> me 
+        <input class="wordInput" data-answer="voy"> a la cama.
+      </div>
+    </section>
+
+  </main>
+
+  <div class="controls">
+    <button class="btnCheck" onclick="checkAll()">✅ Conferir atividade</button>
+    <button class="btnReset" onclick="resetAll()">🔄 Limpar e recomeçar</button>
+  </div>
+
+  <div id="feedback" class="feedback"></div>
+
+</div>
+
+
+<script>
+function normalizeAnswer(value){
+  return value
+    .toLowerCase()
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/\s+/g," ");
+}
+
+function replayAudio(){
+  const audio = document.getElementById("audio");
+  audio.currentTime = 0;
+  audio.play();
+}
+
+function resetAll(){
+  document.querySelectorAll("input[data-answer]").forEach(input=>{
+    input.value = "";
+    input.classList.remove("correct","incorrect");
+  });
+
+  const feedback = document.getElementById("feedback");
+  feedback.style.display = "none";
+
+  const audio = document.getElementById("audio");
+  audio.pause();
+  audio.currentTime = 0;
+}
+
+function checkAll(){
+
+  const inputs = document.querySelectorAll("input[data-answer]");
+  let erro = false;
+
+  inputs.forEach(input=>{
+
+    const user = normalizeAnswer(input.value);
+    const answer = normalizeAnswer(input.dataset.answer);
+
+    input.classList.remove("correct","incorrect");
+
+    if(user === answer){
+      input.classList.add("correct");
+    }else{
+      erro = true;
+      input.classList.add("incorrect");
+    }
+
+  });
+
+  const feedback = document.getElementById("feedback");
+  feedback.style.display = "block";
+
+  if(erro){
+
+    feedback.className = "feedback bad";
+    feedback.innerHTML = "❌ Respuesta incorrecta. La actividad será reiniciada...";
+
+    setTimeout(()=>{
+      resetAll();
+      replayAudio();
+    },1500);
+
+    return;
+  }
+
+  feedback.className = "feedback ok";
+  feedback.innerHTML = "🏆 ¡Excelente! Completaste toda la actividad correctamente.";
+
+}
+</script>
+
+</body>
+</html>
