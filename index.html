@@ -511,6 +511,190 @@ input, textarea, select, button{
   .certificate{box-shadow:none;}
 }
 
+
+
+/* =========================================================
+   BLOQUEIO SEQUENCIAL FALANGE — AULA 15
+   Estrutura fiel às Aulas 13/14: cada etapa avançada só
+   libera com senha do professor.
+   Código ADM: ADM 1988
+========================================================= */
+.falange-secure-target{position:relative!important;}
+.falange-secure-target.falange-secure-blurred > *:not(.falange-lock-overlay){
+  filter:grayscale(.25) blur(1.5px);
+  opacity:.32;
+  pointer-events:none!important;
+  user-select:none!important;
+}
+.falange-lock-overlay{
+  position:absolute;inset:0;z-index:18000;display:flex;align-items:center;justify-content:center;
+  padding:18px;background:rgba(17,17,17,.78);border-radius:inherit;backdrop-filter:blur(2px);text-align:center;
+}
+.falange-lock-box{
+  width:min(480px,94%);background:#fffdf4;color:#111;border:4px solid #0e4f91;border-radius:22px;
+  padding:20px;box-shadow:0 16px 38px rgba(0,0,0,.38);font-family:'Quicksand',Arial,sans-serif;
+}
+.falange-lock-box h3{margin:0 0 8px;color:#0e4f91;font-size:24px;font-weight:900;}
+.falange-lock-box p{margin:7px 0;font-size:15px;line-height:1.35;font-weight:800;}
+.falange-lock-input{width:100%;margin-top:10px;padding:13px;border:3px solid #0e4f91;border-radius:14px;font-size:20px;font-weight:900;text-align:center;outline:none;background:#fff;}
+.falange-lock-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:11px;}
+.falange-lock-btn{border:3px solid #111;border-radius:999px;padding:11px 20px;min-height:44px;background:#f28c28;color:#fff;font-weight:900;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.22);}
+.falange-lock-msg{margin-top:8px;min-height:20px;color:#b00020;font-weight:900;}
+.falange-unlocked-badge{position:absolute;right:10px;top:10px;z-index:50;padding:6px 10px;border-radius:999px;background:#d4edda;color:#155724;border:2px solid #2ecc71;font-size:11px;font-weight:900;font-family:'Quicksand',Arial,sans-serif;}
+.falange-progress-final{position:fixed;right:14px;bottom:14px;z-index:15000;background:#111;color:#fff;border:3px solid #0e4f91;border-radius:16px;padding:10px 14px;font-family:'Quicksand',Arial,sans-serif;font-size:13px;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.25);}
+.falange-cert-open-btn{position:fixed;right:14px;bottom:68px;z-index:15001;border:3px solid #111;border-radius:16px;padding:10px 14px;background:#0e4f91;color:#fff;font-family:'Quicksand',Arial,sans-serif;font-weight:900;box-shadow:0 6px 18px rgba(0,0,0,.25);}
+.certificate{position:relative;overflow:hidden;}
+.falange-cert-watermark-cloud{position:absolute;inset:-70px;z-index:0;opacity:.08;transform:rotate(-18deg);display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-content:center;pointer-events:none;user-select:none;}
+.falange-cert-wm-item{border:2px solid #111;border-radius:14px;padding:12px;color:#111;background:#fff;font-weight:900;font-size:12px;text-transform:uppercase;}
+.certificate > *:not(.falange-cert-watermark-cloud){position:relative;z-index:1;}
+.falange-cert-valid{display:inline-block;background:#d4edda;color:#155724;border:2px solid #2ecc71;border-radius:999px;padding:7px 14px;font-weight:900;margin:8px 0;}
+.falange-cert-security{margin:16px 0;padding:13px;border:3px dashed #0e4f91;border-radius:16px;background:#fff;text-align:left;font-size:14px;line-height:1.45;font-weight:800;}
+.falange-cert-security strong{color:#0e4f91;}
+.falange-cert-fingerprint{display:inline-block;padding:5px 8px;background:#111;color:#fff;border-radius:8px;font-family:monospace;font-weight:900;letter-spacing:.5px;}
+.falange-cert-alert{background:#fff3cd;border:2px solid #f4c542;border-radius:12px;padding:9px;margin-top:10px;font-size:13px;font-weight:900;color:#5f4300;}
+@media(max-width:700px){.falange-progress-final{left:8px;right:8px;text-align:center}.falange-cert-open-btn{left:8px;right:8px;bottom:72px}.falange-lock-box{padding:16px}.falange-cert-watermark-cloud{grid-template-columns:repeat(2,1fr)}}
+@media print{.falange-lock-overlay,.falange-progress-final,.falange-cert-open-btn{display:none!important}.certificate-modal.show{display:flex!important;background:#fff!important}.certificate{box-shadow:none!important}}
+
+
+
+/* =========================================================
+   AJUSTE PONTUAL — CERTIFICADO ANTIFRAUDE NO MODELO DA AULA 14
+   Aula 15 mantém o conteúdo, mas o certificado segue fielmente
+   o visual aprovado da Aula 14.
+========================================================= */
+#certBtn.cert-float{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:12000;
+  border:none;
+  border-radius:999px;
+  padding:14px 18px;
+  background:#999;
+  color:#fff;
+  font-weight:900;
+  box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+#certOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999999;
+  padding:max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+#certOverlay.show{display:flex;}
+#certCard{
+  width:min(980px, 96vw);
+  max-height:min(86dvh, 860px);
+  overflow:hidden;
+  background:var(--bg);
+  border:6px solid var(--blue);
+  border-radius:18px;
+  box-shadow:0 18px 55px rgba(0,0,0,.35);
+  padding:16px;
+}
+#certInner{
+  position:relative;
+  background:#fff;
+  border:3px dotted var(--orange);
+  border-radius:14px;
+  padding:16px;
+  max-height:calc(min(86dvh, 860px) - 44px);
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+}
+#certInner > *{position:relative;z-index:2;}
+#certTitle,#certSub,#certName,#certMeta,#certBtns,#certValidationBox,#certWatermark{
+  font-family:'Comic Sans MS','Trebuchet MS',Verdana,sans-serif;
+  font-weight:900;
+}
+#certTitle{
+  color:var(--blue);
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  font-size:13pt;
+  margin:0 0 10px 0;
+  text-align:center;
+}
+#certSub,#certName,#certMeta{text-align:center;color:#111;}
+#certName{font-size:16pt;margin:8px 0;border-bottom:none;padding-bottom:0;}
+#certMeta{line-height:1.35;font-size:12pt;}
+#certAntiCode{color:#b01257;letter-spacing:1px;font-size:12pt;}
+#certWatermark{
+  margin-top:14px;
+  padding:10px;
+  border:2px dashed rgba(176,18,87,.45);
+  border-radius:14px;
+  background:rgba(255,216,239,.35);
+  color:#4a148c;
+  text-align:center;
+  font-size:10pt;
+}
+#certWatermarkCloud{
+  position:absolute;
+  inset:-40px;
+  z-index:1;
+  pointer-events:none;
+  opacity:.105;
+  transform:rotate(-18deg);
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:14px;
+  align-content:center;
+}
+.certWmItem{
+  font-family:'Comic Sans MS','Trebuchet MS',Verdana,sans-serif;
+  font-weight:900;
+  font-size:10pt;
+  line-height:1.2;
+  color:#111;
+  border:2px solid rgba(176,18,87,.55);
+  border-radius:12px;
+  padding:10px;
+  text-align:center;
+  background:rgba(255,255,255,.30);
+  white-space:normal;
+}
+#certValidationBox{
+  margin-top:10px;
+  padding:10px;
+  border:3px solid rgba(17,115,51,.55);
+  border-radius:16px;
+  background:rgba(216,255,216,.45);
+  color:#0b5d2a;
+  text-align:center;
+  font-size:9.5pt;
+  line-height:1.35;
+}
+#certFingerprint{
+  display:inline-block;
+  margin-top:6px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:#fff;
+  border:2px dashed rgba(0,0,0,.28);
+  color:#4a148c;
+  letter-spacing:.5px;
+}
+.certTamperNotice{margin-top:8px;font-size:8.8pt;color:#7c1d1d;font-weight:900;}
+#certBtns{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.certBtn{min-height:40px;padding:8px 18px;border-radius:999px;border:2px solid rgba(0,0,0,.45);background:#fff;color:#111;cursor:pointer;font-weight:900;}
+.certBtnPrimary{background:var(--blue);color:#fff;border-color:transparent;}
+.falange-lock-input:disabled,.falange-lock-btn:disabled{opacity:.55;cursor:not-allowed;}
+@media(max-width:760px){#certCard{width:96vw;padding:10px;border-width:4px;}#certInner{padding:12px;}#certWatermarkCloud{grid-template-columns:repeat(2, 1fr);opacity:.09;}.certWmItem{font-size:8pt;padding:7px;}}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+  body *{visibility:hidden!important;}
+  #certOverlay,#certOverlay *{visibility:visible!important;}
+  #certOverlay{display:flex!important;position:fixed!important;inset:0!important;background:#fff!important;padding:0!important;}
+  #certCard{width:100%!important;max-width:none!important;max-height:none!important;box-shadow:none!important;border:6px solid var(--blue)!important;border-radius:0!important;min-height:100vh!important;}
+  #certInner{max-height:none!important;overflow:visible!important;}
+  #certBtns,#certBtn,.falange-progress-final,.falange-cert-open-btn{display:none!important;}
+}
+
 </style>
 </head>
 <body>
@@ -1278,22 +1462,45 @@ montarTabuleiro();
     </div>
   </section>
 
-  <div class="certificate-modal" id="certificateModal">
-    <div class="certificate">
-      <h2>Certificado</h2>
-      <h3>Conclusão da Aula 15</h3>
-      <p>Certificamos que</p>
-      <div class="cert-name" id="certName">Aluno(a)</div>
-      <p>concluiu com êxito a Aula 15 — Infinitivos e Particípios em Espanhol, realizando todas as atividades e acertando a questão ENEM final.</p>
-      <p><b>Turma:</b> <span id="certClass">—</span> | <b>Escola:</b> <span id="certSchool">—</span></p>
-      <p><b>Data de conclusão:</b> <span id="certDate">—</span> | <b>Hora:</b> <span id="certTime">—</span></p>
-      <div class="cert-actions">
-        <button onclick="window.print()">Imprimir certificado</button>
-        <button onclick="document.getElementById('certificateModal').classList.remove('show')">Fechar</button>
+
+  <!-- =====================================================
+       CERTIFICADO FINAL ANTIFRAUDE — AULA 15
+       Modelo visual fiel ao certificado da Aula 14.
+  ====================================================== -->
+  <button id="certBtn" class="cert-float" type="button" onclick="falangeAbrirCertificadoComSegurancaAula15()">🏅 Certificado bloqueado — professor libera</button>
+  <div id="certOverlay" aria-hidden="true">
+    <div id="certCard">
+      <div id="certInner">
+        <div id="certWatermarkCloud" aria-hidden="true"></div>
+        <div id="certTitle">CERTIFICADO DE CONCLUSÃO</div>
+        <div id="certSub">Aula 15 Falange — Infinitivos e Particípios em Espanhol</div>
+        <div id="certName">Estudante</div>
+        <div id="certMeta">
+          Certificado bloqueado para o aluno e liberado somente com o código do professor.
+          <br><br>
+          Escola: <span id="certSchool">—</span>
+          <br>
+          Turma: <span id="certClass">—</span>
+          <br>
+          Data: <span id="certDate">—</span> • Hora: <span id="certTime">—</span>
+          <br><br>
+          Código antifraude: <b><span id="certAntiCode">BLOQUEADO</span></b>
+          <br>
+          <small>Certificado válido somente após liberação com o código do professor.</small>
+          <div id="certWatermark">VALIDADO PELA AULA 15 • <span id="certAntiCodeWatermark">BLOQUEADO</span></div>
+          <div id="certValidationBox">
+            VALIDAÇÃO VISUAL: o código deve combinar com o NOME, ESCOLA, TURMA, DATA e HORA exibidos no certificado.
+            <br>Identificador: <span id="certFingerprint">BLOQUEADO</span>
+            <div class="certTamperNotice">Print editado perde validade se o nome/turma não aparecerem repetidos na marca d’água e no identificador.</div>
+          </div>
+        </div>
+        <div id="certBtns">
+          <button class="certBtn" type="button" onclick="imprimirCertificadoFinalAula15()">IMPRIMIR</button>
+          <button class="certBtn certBtnPrimary" type="button" onclick="fecharCertificadoFinalAula15()">FECHAR</button>
+        </div>
       </div>
     </div>
   </div>
-
 </div>
 
 
@@ -1548,5 +1755,325 @@ function rotinaCheckAll(){
 }
 
 </script>
+
+<script>
+/* =========================================================
+   AULA 15 — BLOQUEIO SEQUENCIAL + CERTIFICADO ANTIFRAUDE
+   AJUSTES PONTUAIS:
+   1) Não permite pular etapas: cada senha só libera a próxima
+      atividade depois da anterior já estar liberada.
+   2) Certificado antifraude no mesmo modelo visual da Aula 14.
+   Código administrativo: ADM 1988
+========================================================= */
+(function(){
+  const FALANGE_CODIGO_PROFESSOR_AULA15 = 'ADM 1988';
+  const STORAGE_KEY = 'falange_aula15_etapas_liberadas_v4_memoria_bloqueada_apos_pagina1_e_senha';
+  const CERT_STORAGE_KEY = 'falange_aula15_certificado_liberado_v2';
+  const FALANGE_CODIGO_CERTIFICADO_AULA15 = [80,73,67,65,67,72,85,82,65,73,86,79,83,79].map(c=>String.fromCharCode(c)).join('');
+  /* AJUSTE PONTUAL — SOMENTE CERTIFICADO:
+     O certificado NÃO pode nascer liberado por gravação antiga do navegador.
+     Ele começa sempre bloqueado e só abre quando:
+     1) o professor digita a senha específica do certificado; OU
+     2) o aluno conclui todas as atividades. */
+  localStorage.removeItem(CERT_STORAGE_KEY);
+  let falangeCertificadoLiberadoPeloProfessorAula15 = false;
+
+  const etapas = [
+    { seletor: '.game-page', titulo: 'Página 2 — Jogo da Memória', texto: 'Para avançar para esta etapa, o professor precisa digitar a senha administrativa.' },
+    { seletor: '.genially-page', titulo: 'Página 3 — Atividade Genially', texto: 'Esta página só abre depois que a Página 2 já estiver liberada.' },
+    { seletor: '.rotina-page', titulo: 'Página 4 — Rutina diaria', texto: 'Esta página só abre depois que a Página 3 já estiver liberada.' },
+    { seletor: '#enemPage', titulo: 'Página 5 — Questão ENEM', texto: 'A questão final só abre depois que a Página 4 já estiver liberada.' }
+  ];
+
+  function normalizarCodigo(valor){ return String(valor || '').trim().replace(/\s+/g,' ').toUpperCase(); }
+  function codigoCorreto(valor){ return normalizarCodigo(valor) === normalizarCodigo(FALANGE_CODIGO_PROFESSOR_AULA15); }
+  function lerLiberadas(){ try{return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {};}catch(e){return {};} }
+  function salvarLiberada(chave){ const dados = lerLiberadas(); dados[chave] = true; localStorage.setItem(STORAGE_KEY, JSON.stringify(dados)); }
+  function chaveEtapa(indice){ return `etapa_${indice+2}`; }
+  function etapaAnteriorConcluida(indice){
+    /*
+      REGRA PONTUAL SOLICITADA:
+      O campo da senha da próxima atividade só fica disponível
+      depois que o aluno CONCLUIR a atividade anterior.
+      Não basta a etapa anterior estar apenas liberada por senha.
+    */
+    try{
+      if(indice === 0) return (typeof page1Done === 'function') ? page1Done() : false;
+      if(indice === 1) return (typeof page2Done === 'function') ? page2Done() : false;
+      if(indice === 2) return (typeof page3Done === 'function') ? page3Done() : false;
+      if(indice === 3) return (typeof page4Done === 'function') ? page4Done() : false;
+    }catch(e){ return false; }
+    return false;
+  }
+
+  function criarOverlay(alvo, etapa, indice){
+    if(!alvo || alvo.querySelector('.falange-lock-overlay')) return;
+    alvo.classList.add('falange-secure-target','falange-secure-blurred');
+    const podeDigitar = etapaAnteriorConcluida(indice);
+    const overlay = document.createElement('div');
+    overlay.className = 'falange-lock-overlay';
+    overlay.dataset.indice = String(indice);
+    overlay.innerHTML = `
+      <div class="falange-lock-box">
+        <h3>🔒 ${etapa.titulo}</h3>
+        <p>${etapa.texto}</p>
+        <p class="falange-seq-info">${podeDigitar ? 'Digite a senha do professor para liberar esta etapa.' : 'Conclua a atividade anterior para o professor conseguir digitar a senha. Não é permitido pular atividade.'}</p>
+        <p><strong>Senha do professor:</strong></p>
+        <input class="falange-lock-input" type="password" autocomplete="off" placeholder="Digite o código ADM" ${podeDigitar ? '' : 'disabled'}>
+        <div class="falange-lock-actions">
+          <button class="falange-lock-btn" type="button" ${podeDigitar ? '' : 'disabled'}>Liberar etapa</button>
+        </div>
+        <div class="falange-lock-msg" aria-live="polite"></div>
+      </div>`;
+    const input = overlay.querySelector('input');
+    const btn = overlay.querySelector('button');
+    const msg = overlay.querySelector('.falange-lock-msg');
+    function tentar(){
+      if(!etapaAnteriorConcluida(indice)){
+        msg.textContent = 'Não pode pular. O aluno precisa concluir a atividade anterior antes da senha aparecer.';
+        atualizarDisponibilidadeOverlays();
+        return;
+      }
+      if(codigoCorreto(input.value)){
+        liberarAlvo(alvo, chaveEtapa(indice));
+        atualizarDisponibilidadeOverlays();
+        atualizarPainelProgresso();
+      }else{
+        msg.textContent = 'Código incorreto. Peça ao professor para liberar.';
+        input.value = '';
+        input.focus();
+      }
+    }
+    btn.addEventListener('click', tentar);
+    input.addEventListener('keydown', e=>{ if(e.key === 'Enter') tentar(); });
+    alvo.appendChild(overlay);
+  }
+
+  function atualizarDisponibilidadeOverlays(){
+    document.querySelectorAll('.falange-lock-overlay').forEach(overlay=>{
+      const indice = Number(overlay.dataset.indice || 0);
+      const pode = etapaAnteriorConcluida(indice);
+      const input = overlay.querySelector('.falange-lock-input');
+      const btn = overlay.querySelector('.falange-lock-btn');
+      const info = overlay.querySelector('.falange-seq-info');
+      if(input) input.disabled = !pode;
+      if(btn) btn.disabled = !pode;
+      if(info) info.textContent = pode ? 'Digite a senha do professor para liberar esta etapa.' : 'Conclua a atividade anterior para o professor conseguir digitar a senha. Não é permitido pular atividade.';
+    });
+  }
+
+  function liberarAlvo(alvo, chave){
+    alvo.classList.remove('falange-secure-blurred');
+    const overlay = alvo.querySelector('.falange-lock-overlay');
+    if(overlay) overlay.remove();
+    if(!alvo.querySelector('.falange-unlocked-badge')){
+      const badge = document.createElement('div');
+      badge.className = 'falange-unlocked-badge';
+      badge.textContent = '✅ Liberado pelo professor';
+      alvo.appendChild(badge);
+    }
+    salvarLiberada(chave);
+  }
+
+  function aplicarBloqueios(){
+    const liberadas = lerLiberadas();
+    etapas.forEach((etapa, indice)=>{
+      const alvo = document.querySelector(etapa.seletor);
+      const chave = chaveEtapa(indice);
+      if(!alvo) return;
+      /* AJUSTE PONTUAL — JOGO DA MEMÓRIA:
+         A Página 2 nunca pode abrir de cara por gravação antiga.
+         Ela só libera quando a Página 1 estiver concluída E o professor
+         digitar a senha ADM 1988. */
+      const podeUsarLiberacaoSalva = indice === 0 ? etapaAnteriorConcluida(indice) : true;
+      if(liberadas[chave] && podeUsarLiberacaoSalva) liberarAlvo(alvo, chave);
+      else criarOverlay(alvo, etapa, indice);
+    });
+    criarPainelProgresso();
+    criarBotaoCertificado();
+    atualizarDisponibilidadeOverlays();
+    atualizarPainelProgresso();
+    falangeAtualizarBotaoCertificadoAula15();
+  }
+
+  function criarPainelProgresso(){
+    if(document.getElementById('falangeProgressFinal')) return;
+    const painel = document.createElement('div');
+    painel.id = 'falangeProgressFinal';
+    painel.className = 'falange-progress-final';
+    document.body.appendChild(painel);
+  }
+
+  function atualizarPainelProgresso(){
+    const painel = document.getElementById('falangeProgressFinal');
+    if(!painel) return;
+    const liberadas = lerLiberadas();
+    const totalLiberado = 1 + etapas.filter((_,i)=>liberadas[chaveEtapa(i)]).length;
+    painel.textContent = `Progresso final: ${totalLiberado}/5`;
+  }
+
+  function criarBotaoCertificado(){
+    const btnNovo = document.getElementById('falangeCertOpenBtn');
+    if(btnNovo) btnNovo.remove();
+    const btn = document.getElementById('certBtn');
+    if(btn) btn.onclick = falangeAbrirCertificadoComSegurancaAula15;
+  }
+
+  function gerarCodigoValidacaoModeloAula15(nome,turma,escola,data){
+    const base = nome + '|' + turma + '|' + escola + '|' + data.toISOString() + '|FALANGE-AULA15';
+    let hash = 0;
+    for(let i=0;i<base.length;i++){
+      hash = ((hash << 5) - hash) + base.charCodeAt(i);
+      hash |= 0;
+    }
+    const positivo = Math.abs(hash).toString(36).toUpperCase().padStart(6,'0');
+    const curto = positivo.slice(0,3) + '-' + positivo.slice(3,6) + '-' + data.getFullYear();
+    return { codigo:'FAL-' + curto, registro:'VAL-' + positivo + '-' + String(data.getTime()).slice(-6) };
+  }
+
+  function dadosAluno(){
+    const nome = (document.getElementById('inName')?.value || document.getElementById('sName')?.textContent || 'ALUNO(A)').trim() || 'ALUNO(A)';
+    const turma = (document.getElementById('inClass')?.value || document.getElementById('sClass')?.textContent || 'Turma não informada').trim() || 'Turma não informada';
+    const escola = (document.getElementById('inSchool')?.value || document.getElementById('sSchool')?.textContent || 'Escola não informada').trim() || 'Escola não informada';
+    return {nome,turma,escola};
+  }
+
+  function mostrarCertificadoFinalAula15(){
+    const {nome,turma,escola} = dadosAluno();
+    const data = new Date();
+    const validacao = gerarCodigoValidacaoModeloAula15(nome,turma,escola,data);
+    const set = (id,val)=>{ const el=document.getElementById(id); if(el) el.textContent=val; };
+    set('certName', nome.toUpperCase());
+    set('certSchool', escola);
+    set('certClass', turma);
+    set('certDate', data.toLocaleDateString('pt-BR'));
+    set('certTime', data.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}));
+    set('certAntiCode', validacao.codigo);
+    set('certAntiCodeWatermark', validacao.codigo);
+    set('certFingerprint', validacao.registro);
+    const cloud = document.getElementById('certWatermarkCloud');
+    if(cloud){
+      const wm = 'NOME: ' + nome.toUpperCase() + ' • TURMA: ' + turma + ' • ESCOLA: ' + escola + ' • DATA: ' + data.toLocaleDateString('pt-BR') + ' • CÓDIGO: ' + validacao.codigo;
+      cloud.innerHTML = Array.from({length:18}, () => '<div class="certWmItem">' + wm + '</div>').join('');
+    }
+    const overlay = document.getElementById('certOverlay');
+    if(overlay){
+      overlay.classList.add('show');
+      overlay.style.display = 'flex';
+      overlay.setAttribute('aria-hidden','false');
+    }
+    falangeAtualizarBotaoCertificadoAula15();
+  }
+
+  function falangeAlunoConcluiuTudoParaCertificadoAula15(){
+    /* AJUSTE PONTUAL — SOMENTE CERTIFICADO:
+       O certificado abre sem senha apenas quando o aluno concluiu TODAS as atividades,
+       incluindo a questão final do ENEM. Caso contrário, só abre com a senha do professor. */
+    try{
+      const atividadesBase =
+        (typeof page1Done === 'function' ? page1Done() : false) &&
+        (typeof page2Done === 'function' ? page2Done() : false) &&
+        (typeof page3Done === 'function' ? page3Done() : false) &&
+        (typeof page4Done === 'function' ? page4Done() : false);
+
+      const progressoEnem = (document.getElementById('enemProgress')?.textContent || '').toLowerCase();
+      const enemRespondidoCorretamente = progressoEnem.includes('resposta correta');
+
+      return atividadesBase && enemRespondidoCorretamente;
+    }catch(e){
+      return false;
+    }
+  }
+
+  window.falangeAbrirCertificadoComSegurancaAula15 = function(){
+    const alunoConcluiuTudo = falangeAlunoConcluiuTudoParaCertificadoAula15();
+
+    if(!falangeCertificadoLiberadoPeloProfessorAula15 && !alunoConcluiuTudo){
+      const digitado = prompt('🔐 Certificado bloqueado. Digite a senha ADM do professor para liberar:');
+      if(digitado === null) return false;
+      if(normalizarCodigo(digitado) !== normalizarCodigo(FALANGE_CODIGO_CERTIFICADO_AULA15)){
+        alert('❌ Senha incorreta. O certificado continua bloqueado.');
+        return false;
+      }
+      falangeCertificadoLiberadoPeloProfessorAula15 = true;
+      /* não salva liberação do certificado no navegador; vale apenas após senha digitada nesta sessão */
+    }
+
+    mostrarCertificadoFinalAula15();
+    return true;
+  };
+
+  window.fecharCertificadoFinalAula15 = function(){
+    const overlay = document.getElementById('certOverlay');
+    if(overlay){
+      overlay.classList.remove('show');
+      overlay.style.display = 'none';
+      overlay.setAttribute('aria-hidden','true');
+    }
+  };
+
+  window.imprimirCertificadoFinalAula15 = function(){
+    if(!falangeCertificadoLiberadoPeloProfessorAula15 && !falangeAlunoConcluiuTudoParaCertificadoAula15()){
+      alert('🔐 Impressão bloqueada. Libere com a senha do professor ou conclua todas as atividades.');
+      fecharCertificadoFinalAula15();
+      return false;
+    }
+    window.print();
+    return true;
+  };
+
+  window.falangeAtualizarBotaoCertificadoAula15 = function(){
+    const btn = document.getElementById('certBtn');
+    if(!btn) return;
+    const liberadas = lerLiberadas();
+    const feitas = 1 + etapas.filter((_,i)=>liberadas[chaveEtapa(i)]).length;
+    if(falangeCertificadoLiberadoPeloProfessorAula15){
+      btn.textContent = '🏅 Certificado liberado pelo professor';
+      btn.style.background = '#2ecc71';
+    }else if(falangeAlunoConcluiuTudoParaCertificadoAula15()){
+      btn.textContent = '🏅 Certificado liberado — aluno concluiu todas as atividades';
+      btn.style.background = '#2ecc71';
+    }else{
+      btn.textContent = '🏅 Certificado bloqueado (' + feitas + '/5) — senha do professor ou conclusão total';
+      btn.style.background = '#999';
+    }
+  };
+
+  window.gerarCertificadoAula15Antifraude = window.falangeAbrirCertificadoComSegurancaAula15;
+  window.gerarCertificadoAula15 = window.falangeAbrirCertificadoComSegurancaAula15;
+
+  const originalEnemCheck = window.enemCheckAnswer;
+  window.enemCheckAnswer = function(letter){
+    if(typeof enemUnlocked !== 'undefined' && !enemUnlocked){ tryUnlockEnem(); return; }
+    if(letter === 'E'){
+      const prog = document.getElementById('enemProgress');
+      if(prog) prog.textContent = 'Status: resposta correta. Certificado aguardando senha do professor.';
+      falangeAbrirCertificadoComSegurancaAula15();
+    }else{
+      if(typeof originalEnemCheck === 'function') originalEnemCheck(letter);
+      else alert('Resposta incorreta. Tente novamente.');
+    }
+  };
+
+  window.falangeResetarBloqueiosAula15 = function(){
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(CERT_STORAGE_KEY);
+    location.reload();
+  };
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicarBloqueios);
+  else aplicarBloqueios();
+
+  /* Mantém os cadeados atualizados: assim que o aluno concluir uma
+     atividade, o campo de senha da próxima etapa aparece automaticamente. */
+  setInterval(function(){
+    try{
+      atualizarDisponibilidadeOverlays();
+      falangeAtualizarBotaoCertificadoAula15();
+    }catch(e){}
+  }, 900);
+})();
+</script>
+
 </body>
 </html>
